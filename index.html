@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attack on Titan | The Last Promise</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="background"></div>
+    <div class="overlay"></div>
+
+    <main class="container">
+
+        <!-- MAIN MENU -->
+        <section id="mainMenu" class="screen active">
+            <p class="subtitle">THE WORLD IS CRUEL</p>
+            <h1>ATTACK ON TITAN</h1>
+            <h2>THE LAST PROMISE</h2>
+            <p class="description">Beyond the walls, your battle begins.</p>
+            <button id="startButton" class="main-button">START YOUR JOURNEY</button>
+            <p class="footer-text">SHINZOU WO SASAGEYO</p>
+        </section>
+
+        <!-- CHARACTER SELECTION -->
+        <section id="characterMenu" class="screen">
+            <p class="subtitle">CHOOSE YOUR DESTINY</p>
+            <h2 class="section-title">SELECT YOUR CHARACTER</h2>
+
+            <div class="character-grid">
+                <button class="character-card" data-character="eren">
+                    <img src="images/eren.jpg" class="character-icon" alt="Eren">
+                    <span>EREN YEAGER</span>
+                </button>
+
+                <button class="character-card" data-character="levi">
+                    <img src="images/levi.jpg" class="character-icon" alt="Levi">
+                    <span>LEVI ACKERMAN</span>
+                </button>
+
+                <button class="character-card" data-character="mikasa">
+                    <img src="images/mikasa.jpg" class="character-icon" alt="Mikasa">
+                    <span>MIKASA ACKERMAN</span>
+                </button>
+
+                <button class="character-card" data-character="armin">
+                    <img src="images/armin.jpg" class="character-icon" alt="Armin">
+                    <span>ARMIN ARLERT</span>
+                </button>
+
+                <button class="character-card" data-character="sasha">
+                    <img src="images/sasha.jpg" class="character-icon" alt="Sasha">
+                    <span>SASHA BRAUS</span>
+                </button>
+
+                <button class="character-card" data-character="erwin">
+                    <img src="images/erwin.jpg" class="character-icon" alt="Erwin">
+                    <span>ERWIN SMITH</span>
+                </button>
+            </div>
+
+            <button id="backButton" class="secondary-button">BACK</button>
+        </section>
+
+        <!-- CHARACTER PROFILE -->
+        <section id="profileScreen" class="screen">
+            <div class="profile-container">
+                <div class="profile-image-box">
+                    <img id="profileImage" src="" alt="Selected character">
+                </div>
+
+                <div class="profile-info">
+                    <p class="subtitle">CHARACTER PROFILE</p>
+                    <h1 id="profileName">EREN YEAGER</h1>
+                    <h2 id="profileTitle">THE ATTACK TITAN</h2>
+                    <p id="profileDescription" class="profile-description"></p>
+
+                    <div class="profile-details">
+                        <p><span>STATUS</span><span id="profileStatus"></span></p>
+                        <p><span>DIVISION</span><span id="profileDivision"></span></p>
+                    </div>
+
+                    <div class="button-group">
+                        <button id="profileBackButton" class="secondary-button">BACK</button>
+                        <button id="confirmButton" class="main-button">ENTER BATTLE</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BATTLE SCREEN -->
+        <section id="battleScreen" class="screen battle-screen">
+            <p class="subtitle">SCOUT REGIMENT • MISSION 01</p>
+            <h2 class="section-title">ELIMINATE THE TITAN</h2>
+
+            <div class="battle-status">
+                <div class="health-panel">
+                    <div class="health-heading">
+                        <span id="playerLabel">SOLDIER</span>
+                        <span id="playerHealthText">100 HP</span>
+                    </div>
+                    <div class="health-track">
+                        <div id="playerHealthBar" class="health-fill player-health"></div>
+                    </div>
+                </div>
+
+                <div class="health-panel">
+                    <div class="health-heading">
+                        <span>ABNORMAL TITAN</span>
+                        <span id="titanHealthText">100 HP</span>
+                    </div>
+                    <div class="health-track">
+                        <div id="titanHealthBar" class="health-fill titan-health"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="arena" class="arena">
+                <div class="arena-label">WALL MARIA • OUTER DISTRICT</div>
+
+                <!-- PLAYER -->
+                <div class="battle-character" id="player">
+                    <img id="battlePlayerImage" src="images/eren-full.png" alt="Your character">
+                    <span id="battlePlayerName">EREN</span>
+                </div>
+
+                <!-- TITAN -->
+                <div class="titan" id="titan">
+                    <img id="titanImage" src="images/titan.png" alt="Abnormal Titan">
+                    <span>ABNORMAL TITAN</span>
+                </div>
+
+                <!-- EFFECTS -->
+                <div id="hitEffect" class="hit-effect">HIT!</div>
+                <div id="jumpEffect" class="jump-effect">DODGE!</div>
+            </div>
+
+            <p id="battleMessage" class="battle-message">
+                The Titan is approaching. Defeat it!
+            </p>
+
+            <!-- MOBILE CONTROLS -->
+            <div class="controls">
+                <button id="leftButton" class="control-button">◀ LEFT</button>
+                <button id="jumpButton" class="control-button jump-button">↟ JUMP</button>
+                <button id="attackButton" class="attack-button">⚔ ATTACK</button>
+                <button id="rightButton" class="control-button">RIGHT ▶</button>
+            </div>
+
+            <p class="keyboard-help">
+                KEYBOARD: A / D TO MOVE • W / ↑ TO JUMP • SPACE TO ATTACK
+            </p>
+
+            <button id="leaveBattleButton" class="text-button">QUIT MISSION</button>
+        </section>
+
+        <!-- RESULT SCREEN -->
+        <section id="resultScreen" class="screen">
+            <p class="subtitle">MISSION REPORT</p>
+            <h1 id="resultTitle">VICTORY</h1>
+            <h2 id="resultSubtitle">THE TITAN HAS BEEN DEFEATED</h2>
+            <p id="resultDescription" class="description"></p>
+            <button id="giftButton" class="main-button">CONTINUE</button>
+        </section>
+
+        <!-- FINAL MEME SCREEN -->
+        <section id="giftScreen" class="screen">
+            <p class="subtitle">A SPECIAL SURPRISE</p>
+            <h1>ONE LAST THING...</h1>
+            <p class="description">You made it beyond the walls.</p>
+
+            <div class="gift-image-box">
+                <img src="images/meme.png" alt="AOT meme">
+            </div>
+
+            <p class="gift-caption">THE END... OR MAYBE A NEW BEGINNING.</p>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
